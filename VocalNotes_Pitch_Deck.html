@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VocalNotes | Hackathon Pitch</title>
+  <style>
+    :root {
+      --ink: #172a27;
+      --muted: #60716c;
+      --paper: #f5f2e9;
+      --white: #fffdf8;
+      --teal: #087c70;
+      --mint: #dcefe9;
+      --coral: #d96f50;
+      --sun: #e8bc59;
+      --line: #d9e0d9;
+      --navy: #183330;
+      --pale: #edf2eb;
+    }
+
+    * { box-sizing: border-box; }
+
+    @page {
+      size: 13.333in 7.5in;
+      margin: 0;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      color: var(--ink);
+      background: #dce2dc;
+      font-family: "Aptos", "Segoe UI", Arial, sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .slide {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: 13.333in;
+      height: 7.5in;
+      padding: .62in .78in .62in;
+      overflow: hidden;
+      background: var(--paper);
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .slide:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    .topline, .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 10pt;
+      letter-spacing: .04em;
+    }
+
+    .topline strong {
+      color: var(--teal);
+      font-size: 10pt;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .footer {
+      position: absolute;
+      right: .78in;
+      bottom: .28in;
+      left: .78in;
+      border-top: 1px solid var(--line);
+      padding-top: .13in;
+      font-size: 9pt;
+    }
+
+    .footer .page {
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 8.6in;
+      margin-bottom: .2in;
+      font-size: 42pt;
+      line-height: 1.04;
+      letter-spacing: -.04em;
+    }
+
+    h2 {
+      max-width: 10in;
+      margin: .2in 0 .14in;
+      font-size: 30pt;
+      line-height: 1.08;
+      letter-spacing: -.035em;
+    }
+
+    h3 {
+      margin-bottom: .09in;
+      font-size: 15pt;
+      line-height: 1.18;
+    }
+
+    p, li {
+      font-size: 13pt;
+      line-height: 1.38;
+    }
+
+    .lede {
+      max-width: 8.4in;
+      color: var(--muted);
+      font-size: 17pt;
+      line-height: 1.4;
+    }
+
+    .eyebrow {
+      margin-bottom: .14in;
+      color: var(--coral);
+      font-size: 10pt;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .accent { color: var(--teal); }
+    .coral { color: var(--coral); }
+    .small { color: var(--muted); font-size: 10.5pt; line-height: 1.35; }
+    .tiny { color: var(--muted); font-size: 9pt; line-height: 1.35; }
+
+    .content {
+      flex: 1;
+      min-height: 0;
+      padding-bottom: .28in;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .22in;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .18in;
+    }
+
+    .card {
+      padding: .22in .24in;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--white);
+    }
+
+    .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+
+    .card ul {
+      margin: .06in 0 0;
+      padding-left: .2in;
+    }
+
+    .card li {
+      margin-bottom: .06in;
+      font-size: 11.6pt;
+      line-height: 1.32;
+    }
+
+    .card .small { margin-bottom: 0; }
+
+    .number {
+      display: inline-flex;
+      width: .32in;
+      height: .32in;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: .13in;
+      border-radius: 50%;
+      background: var(--mint);
+      color: var(--teal);
+      font-size: 11pt;
+      font-weight: 800;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: .07in .12in;
+      border-radius: 99px;
+      background: var(--mint);
+      color: var(--teal);
+      font-size: 9pt;
+      font-weight: 700;
+    }
+
+    .dark {
+      border-color: transparent;
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .dark p, .dark li, .dark .small { color: #d5e4de; }
+    .dark h3 { color: white; }
+
+    .cover {
+      justify-content: center;
+      background:
+        radial-gradient(circle at 84% 28%, rgba(232,188,89,.25) 0 1.1in, transparent 1.12in),
+        radial-gradient(circle at 89% 31%, rgba(8,124,112,.14) 0 2.2in, transparent 2.22in),
+        var(--paper);
+    }
+
+    .cover h1 { font-size: 62pt; }
+    .cover .lede { max-width: 7.2in; }
+    .cover-mark {
+      display: flex;
+      width: .7in;
+      height: .7in;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: .27in;
+      border-radius: 20px;
+      background: var(--teal);
+      color: white;
+      font-size: 24pt;
+      font-weight: 800;
+    }
+
+    .cover-note {
+      position: absolute;
+      right: .8in;
+      bottom: 1.1in;
+      width: 3.2in;
+      padding: .25in;
+      border: 1px solid rgba(8,124,112,.2);
+      border-radius: 16px;
+      background: rgba(255,253,248,.88);
+      transform: rotate(2deg);
+    }
+
+    .cover-note strong {
+      display: block;
+      margin-bottom: .1in;
+      color: var(--teal);
+      font-size: 12pt;
+    }
+
+    .cover-note span { color: var(--muted); font-size: 11pt; line-height: 1.45; }
+
+    .problem-banner {
+      margin: .2in 0;
+      padding: .2in .24in;
+      border-left: 5px solid var(--coral);
+      border-radius: 0 14px 14px 0;
+      background: #fbe9df;
+      font-size: 16pt;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: .17in;
+      margin: .18in 0;
+    }
+
+    .flow-item {
+      position: relative;
+      min-height: 1.45in;
+      padding: .2in;
+      border-radius: 15px;
+      background: var(--white);
+    }
+
+    .flow-item:not(:last-child)::after {
+      position: absolute;
+      top: .55in;
+      right: -.17in;
+      z-index: 1;
+      color: var(--coral);
+      content: ">";
+      font-size: 20pt;
+      font-weight: 800;
+    }
+
+    .flow-item b {
+      display: block;
+      margin-bottom: .1in;
+      color: var(--teal);
+      font-size: 13pt;
+    }
+
+    .flow-item span { color: var(--muted); font-size: 10.5pt; line-height: 1.3; }
+
+    .metric {
+      margin: .05in 0;
+      color: var(--teal);
+      font-size: 29pt;
+      font-weight: 800;
+      letter-spacing: -.04em;
+    }
+
+    .quote {
+      padding: .2in .25in;
+      border-radius: 15px;
+      background: var(--navy);
+      color: white;
+      font-size: 17pt;
+      line-height: 1.35;
+    }
+
+    .risk-row {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: .16in;
+      margin-bottom: .12in;
+      padding: .14in .18in;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .risk-row strong { font-size: 11.5pt; }
+    .risk-row span { color: var(--muted); font-size: 10.5pt; line-height: 1.3; }
+
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .18in;
+      margin-top: .2in;
+    }
+
+    .roadmap .card { min-height: 2in; }
+
+    .ask {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .3in;
+      margin-top: .2in;
+      padding: .24in .28in;
+      border-radius: 17px;
+      background: var(--teal);
+      color: white;
+    }
+
+    .ask strong { font-size: 17pt; }
+    .ask span { max-width: 4.5in; font-size: 11pt; line-height: 1.4; }
+
+    @media screen {
+      .slide { margin: .3in auto; box-shadow: 0 12px 35px rgba(23,42,39,.14); }
+    }
+
+    @media print {
+      html, body { background: white; }
+      .slide { margin: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="slide cover">
+      <div class="topline"><strong>VocalNotes</strong><span>Hackathon prototype pitch</span></div>
+      <div class="cover-mark">V</div>
+      <p class="eyebrow">Learn out loud</p>
+      <h1>Turn your voice<br>into <span class="accent">something useful.</span></h1>
+      <p class="lede">VocalNotes helps learners explain a concept aloud, then turn that recording into a concise study summary and a simple visual flow.</p>
+      <div style="margin-top:.25in"><span class="tag">Record</span> <span class="tag">Review</span> <span class="tag">Remember</span></div>
+      <div class="cover-note"><strong>The idea</strong><span>Make the act of explaining easy to capture - and the result easy to revisit.</span></div>
+      <div class="footer"><span>Prototype stage | 30 November 2026</span><span class="page">01</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="topline"><strong>01 / The problem</strong><span>Learning often happens out loud</span></div>
+      <h2>We capture the recording.<br><span class="coral">We rarely turn it into notes.</span></h2>
+      <div class="content">
+        <div class="problem-banner">For a learner who thinks by explaining, a voice memo preserves the words - but not the structure needed to study them later.</div>
+        <div class="grid-3">
+          <article class="card">
+            <span class="number">1</span>
+            <h3>Manual notes break flow</h3>
+            <p class="small">Writing while speaking can interrupt the explanation and make it harder to capture a complete thought.</p>
+          </article>
+          <article class="card">
+            <span class="number">2</span>
+            <h3>Raw audio is hard to scan</h3>
+            <p class="small">A long recording has no quick overview, key points, or visual order to guide a review session.</p>
+          </article>
+          <article class="card">
+            <span class="number">3</span>
+            <h3>Useful ideas get buried</h3>
+            <p class="small">Without a lightweight review artifact, a recording can become another file the learner never reopens.</p>
+          </article>
+        </div>
+        <p class="tiny" style="margin-top:.17in">These are the product's problem hypotheses. The first pilot will validate how often this happens and for whom.</p>
+      </div>
+      <div class="footer"><span>VocalNotes | Problem to validate with learners</span><span class="page">02</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="topline"><strong>02 / The solution</strong><span>Speak first, structure second</span></div>
+      <h2>One short workflow from explanation to review.</h2>
+      <div class="content">
+        <div class="flow">
+          <div class="flow-item"><b>01 Record</b><span>Explain a topic naturally in your own words.</span></div>
+          <div class="flow-item"><b>02 Transcribe</b><span>Groq Whisper converts the saved audio to text.</span></div>
+          <div class="flow-item"><b>03 Distill</b><span>ChatGroq creates a short summary, five key ideas, and an ordered flow.</span></div>
+          <div class="flow-item"><b>04 Revisit</b><span>Keep the recording and study material together in a library.</span></div>
+        </div>
+        <div class="grid-2" style="margin-top:.2in">
+          <div class="card dark">
+            <h3>What the prototype does</h3>
+            <ul>
+              <li>Record and replay audio in the browser.</li>
+              <li>Organize recordings into folders and notes.</li>
+              <li>Generate a summary and simple step diagram when Groq is configured.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Why voice-first?</h3>
+            <p class="small">It preserves the learner's own explanation as the source, then adds a quick review layer instead of asking them to write polished notes while they think.</p>
+            <p class="small" style="margin-top:.12in"><b>Positioning:</b> a personal learning-workflow tool, not a general meeting recorder.</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer"><span>VocalNotes | Product workflow</span><span class="page">03</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="topline"><strong>03 / Who it is for</strong><span>Start with a focused beachhead</span></div>
+      <h2>Built for people who learn by explaining.</h2>
+      <div class="content grid-2">
+        <div>
+          <div class="card" style="margin-bottom:.16in">
+            <span class="tag">Primary users</span>
+            <h3 style="margin-top:.13in">Students and self-directed learners</h3>
+            <p class="small">College learners, online-course learners, and people studying a difficult topic who benefit from speaking through it before reviewing.</p>
+          </div>
+          <div class="card">
+            <span class="tag">Potential next users</span>
+            <h3 style="margin-top:.13in">Tutors and small learning groups</h3>
+            <p class="small">Tutors, trainers, and peer groups could use the same capture-and-review loop for short explanations or revision sessions.</p>
+          </div>
+        </div>
+        <div class="card dark">
+          <p class="eyebrow" style="color:var(--sun)">Initial reach hypothesis</p>
+          <div class="metric" style="color:var(--sun)">1,000</div>
+          <h3>potential pilot reach</h3>
+          <p>Planning assumption: 5 student communities x about 200 learners reached in each.</p>
+          <p class="small">This is a distribution target, not a measured market size or validated TAM. The pilot should test interest before making a broader market claim.</p>
+          <hr style="border:0;border-top:1px solid #47625d;margin:.18in 0">
+          <p class="small"><b>First research:</b> interview 15-20 learners about their current voice-note habits, study friction, and willingness to revisit generated notes.</p>
+        </div>
+      </div>
+      <div class="footer"><span>VocalNotes | Audience and early-market hypothesis</span><span class="page">04</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="topline"><strong>04 / Product value</strong><span>A small tool for a repeatable learning loop</span></div>
+      <h2>Less friction at capture.<br><span class="accent">More structure at review.</span></h2>
+      <div class="content grid-2">
+        <div class="card">
+          <h3>Potential advantages</h3>
+          <ul>
+            <li><b>Fast capture:</b> speak naturally instead of formatting notes mid-thought.</li>
+            <li><b>Useful output:</b> key points and a flow diagram make a recording easier to scan.</li>
+            <li><b>One library:</b> audio and generated material stay associated with the same note.</li>
+            <li><b>Low-friction start:</b> the app opens and saves notes without an AI key.</li>
+            <li><b>Portable prototype:</b> Docker runs the browser app with a persistent data volume.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Current trade-offs</h3>
+          <ul>
+            <li><b>AI needs internet and a Groq key.</b> Without it, recording and library features still work, but generation is unavailable.</li>
+            <li><b>Transcription can be wrong.</b> Accents, noise, specialist terms, and mixed languages need testing.</li>
+            <li><b>External processing:</b> audio and transcript are sent to Groq when generation is requested.</li>
+            <li><b>Prototype security:</b> the current web library has no sign-in or per-user separation; do not expose private user data on a public service.</li>
+            <li><b>Not yet validated:</b> learner demand, retention, cost per note, and summary quality need a pilot.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer"><span>VocalNotes | Benefits and limitations</span><span class="page">05</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="topline"><strong>05 / How it works</strong><span>Simple prototype architecture</span></div>
+      <h2>Keep capture local. Call AI only when asked.</h2>
+      <div class="content">
+        <div class="flow">
+          <div class="flow-item"><b>Browser</b><span>React UI records audio and calls the app API.</span></div>
+          <div class="flow-item"><b>App backend</b><span>FastAPI manages folders, notes, audio, and generation requests.</span></div>
+          <div class="flow-item"><b>Persistent storage</b><span>Docker volume stores recordings and library metadata.</span></div>
+          <div class="flow-item"><b>Groq services</b><span>Whisper transcription, then ChatGroq study-material generation.</span></div>
+        </div>
+        <div class="grid-2" style="margin-top:.18in">
+          <article class="card">
+            <h3>Dependencies and fallback</h3>
+            <p class="small"><b>Required for core app:</b> browser, app server, persistent storage.</p>
+            <p class="small" style="margin-top:.09in"><b>Optional for AI:</b> internet access and GROQ_API_KEY. If the key is missing or Groq is unavailable, the user can still record and save; generation returns an explicit error.</p>
+          </article>
+          <article class="card">
+            <h3>Cost and service risk</h3>
+            <p class="small">Each generation uses transcription plus a language-model request. Usage-based charges, rate limits, model changes, or an outage can interrupt the AI feature.</p>
+            <p class="small" style="margin-top:.09in"><b>Mitigation path:</b> track usage per note, set budget alerts and request limits, keep the provider boundary replaceable, and evaluate alternatives before scaling.</p>
+          </article>
+        </div>
+        <p class="tiny" style="margin-top:.13in">AI calls are opt-in through generation. Confirm Groq's current privacy and retention terms before using sensitive recordings.</p>
+      </div>
+      <div class="footer"><span>VocalNotes | Architecture, providers, and risk controls</span><span class="page">06</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="topline"><strong>06 / Launch plan</strong><span>Prove usefulness before widening scope</span></div>
+      <h2>Start with a small, measurable student pilot.</h2>
+      <div class="content">
+        <div class="roadmap">
+          <article class="card">
+            <span class="number">1</span>
+            <h3>Recruit</h3>
+            <p class="small">Invite 20 learners through campus clubs, study groups, and online-course communities. Show a short recording-to-summary demo.</p>
+          </article>
+          <article class="card">
+            <span class="number">2</span>
+            <h3>Observe</h3>
+            <p class="small">Watch first-use sessions. Ask whether users can record, retrieve the note, and explain whether the generated summary helped.</p>
+          </article>
+          <article class="card">
+            <span class="number">3</span>
+            <h3>Improve</h3>
+            <p class="small">Prioritize audio reliability, transcript correction, useful diagrams, clear privacy controls, and a simple onboarding flow.</p>
+          </article>
+        </div>
+        <div class="grid-2" style="margin-top:.17in">
+          <div class="card">
+            <h3>What to measure</h3>
+            <p class="small">Successful first recording, generation completion, whether a learner revisits a note, perceived summary usefulness, and AI cost per generated note.</p>
+          </div>
+          <div class="card">
+            <h3>Before a public launch</h3>
+            <p class="small">Add accounts and per-user data isolation, deletion/export controls, rate limits, and a reviewed privacy notice. The present prototype is for a controlled demo or pilot.</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer"><span>VocalNotes | Pilot plan and validation</span><span class="page">07</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="topline"><strong>07 / The ask</strong><span>Help validate the learning loop</span></div>
+      <h2>A small prototype.<br>A specific next question.</h2>
+      <div class="content">
+        <div class="quote">Will learners come back to a voice explanation more often when it is paired with a short summary and a visual sequence?</div>
+        <div class="grid-3" style="margin-top:.2in">
+          <article class="card">
+            <span class="number">A</span>
+            <h3>Find 20 pilot learners</h3>
+            <p class="small">Recruit across a few student communities; do not assume broad demand before testing.</p>
+          </article>
+          <article class="card">
+            <span class="number">B</span>
+            <h3>Test actual study sessions</h3>
+            <p class="small">Compare what users do with a raw voice memo versus a generated review note.</p>
+          </article>
+          <article class="card">
+            <span class="number">C</span>
+            <h3>Build trust and reliability</h3>
+            <p class="small">Validate accuracy, privacy expectations, API costs, and the need for accounts before scaling.</p>
+          </article>
+        </div>
+        <div class="ask">
+          <strong>VocalNotes</strong>
+          <span>Looking for student testers and honest feedback on whether speaking, summarizing, and revisiting works better together.</span>
+        </div>
+      </div>
+      <div class="footer"><span>Prototype pitch | Market and product assumptions require validation</span><span class="page">08</span></div>
+    </section>
+  </main>
+</body>
+</html>
