@@ -1,35 +1,144 @@
 # VocalNotes
 
-VocalNotes helps learners capture spoken explanations and turn them into
-summaries and simple diagrams. Recordings and notes are stored in the library
-volume; Groq is only needed for transcription and study-material generation.
+**Turn what you say into study notes you can use again.**
 
-## Run with Docker
+VocalNotes is a voice-first study app. Create a folder for a subject, record
+your explanation, and get a short summary, five key points, and a simple
+diagram. You can play your recording and return to your notes later.
 
-From the project root:
+## The problem
 
-```sh
+Students often record lectures or write long notes, but it can be hard to find
+the important ideas and review them later. Rewriting notes takes time, and
+spoken explanations can be lost after a class or study session.
+
+## The solution
+
+VocalNotes lets you explain a topic out loud. It turns your recording into
+organized study material and keeps it with the note you created. This gives
+you a quick way to review the main ideas in your own words.
+
+## What it can do
+
+- Record, pause, save, and replay a voice note.
+- Organize notes into folders.
+- Generate a short summary, five key points, and a step-by-step diagram.
+- Search your notes.
+- Save the library in Docker so it remains after the app restarts.
+
+## How it works
+
+1. Record your voice in the app.
+2. VocalNotes saves the recording with your selected note.
+3. When you generate study material, the audio is sent to Groq's Whisper
+   transcription service.
+4. The transcript is sent to the configured Groq language model.
+5. VocalNotes saves the generated summary and diagram with your note.
+
+An internet connection and a Groq API key are needed for transcription and
+generation. The app itself can start without a key, but those AI features will
+show a message until a key is configured.
+
+## Run the web app with Docker
+
+Docker is the recommended way to try VocalNotes. Docker builds the frontend and
+backend and runs them together.
+
+### 1. Install Docker Desktop
+
+Install Docker Desktop for Windows, start it, and wait until it says the Docker
+engine is running.
+
+### 2. Download the project
+
+Open PowerShell and run:
+
+```powershell
+git clone https://github.com/asxrafali0975/VocalNotes-hackathon.git
+cd VocalNotes-hackathon
+```
+
+### 3. Add a Groq API key (optional)
+
+You can skip this step to open the app and explore its interface. A key is
+required to generate summaries and diagrams.
+
+Copy the example settings file:
+
+```powershell
+Copy-Item .env.example .env
+notepad .env
+```
+
+Replace `your-groq-api-key` with your own key, then save the file. The key must
+be on a line like this:
+
+```text
+GROQ_API_KEY=your-real-key
+```
+
+Keep `.env` private. It is excluded from Git; never paste your key into GitHub
+or share it in screenshots.
+
+If you already keep your key in `backend\.env`, start Docker with:
+
+```powershell
+docker compose --env-file backend\.env up --build
+```
+
+### 4. Start VocalNotes
+
+From the project folder, run:
+
+```powershell
 docker compose up --build
 ```
 
-Open [http://localhost:8000](http://localhost:8000). The app starts and its main
-screen is usable without a `.env` file or API key. Recording, creating folders,
-and saving notes work without Groq. If generation is requested without a key,
-the app explains that `GROQ_API_KEY` is required.
+The first build may take a few minutes. Leave this PowerShell window open while
+you use the app.
 
-To enable transcription and generation, either export `GROQ_API_KEY` in the
-shell before starting Compose or copy `.env.example` to `.env` and set the key.
-If your key is already in `backend/.env`, start Compose with
-`docker compose --env-file backend/.env up --build`; Compose does not load that
-nested file automatically.
-The Compose setup keeps library data in the `vocalnotes_data` named volume.
+### 5. Open the app
 
-## Run the desktop app
+Visit [http://localhost:8000](http://localhost:8000) in your browser.
 
-Install the Python dependencies, build the frontend, then run the desktop entry
-point:
+## Use VocalNotes
+
+1. Click **New folder** and give the folder a name, such as `Biology`.
+2. Click **Add file** beside the folder and name the topic, such as `Cell
+   structure`.
+3. Select the new file and click **New voice note**.
+4. Allow microphone access when your browser asks.
+5. Explain the topic. Use **Pause** if you need a break, then click **Save
+   note** when you are finished.
+6. With a Groq key configured, VocalNotes creates the summary and diagram.
+   You can also click **Generate summary & diagram** beside a saved recording
+   to try again.
+7. Use the play button to listen to your recording or search to find a note.
+
+AI-generated notes may be incomplete or incorrect. Check important facts
+against your course material.
+
+## Stop the app and keep your notes
+
+Press `Ctrl+C` in the PowerShell window to stop the foreground Docker app, or
+run this in another PowerShell window:
 
 ```powershell
+docker compose down
+```
+
+Your library is stored in a Docker volume and is kept when you stop the app.
+**Do not run `docker compose down -v` unless you want to delete that saved
+library.**
+
+## Optional: run the Windows desktop app
+
+The project also supports a Windows desktop window. Install Python 3.12, Node.js
+22, and the Microsoft Edge WebView2 Runtime first. From the project folder, run:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
 python -m pip install -r backend\requirements.txt
 Push-Location frontend
 npm install
@@ -38,5 +147,31 @@ Pop-Location
 python backend\app.py
 ```
 
-See [backend/README.md](./backend/README.md) for provider configuration and
-additional details.
+Set `GROQ_API_KEY` in the project-root `.env` or `backend\.env` before using AI
+generation in the desktop app.
+
+## Troubleshooting
+
+- **Docker cannot connect to its engine:** Start Docker Desktop and wait for
+  the engine to finish starting, then run the Docker command again.
+- **“Groq API key not set”:** Check that `.env` has a non-empty
+  `GROQ_API_KEY=...` line. Restart Docker after changing the file.
+- **Port 8000 is already in use:** In PowerShell, run
+  `$env:PORT=8001` before `docker compose up --build`, then open
+  `http://localhost:8001`.
+- **The app looks unchanged after an update:** Refresh the browser with
+  `Ctrl+F5`.
+
+## Privacy and prototype limits
+
+VocalNotes is a hackathon prototype and does not have user accounts or
+per-person libraries. On a public server, visitors may share the same library.
+Do not store private recordings on a public deployment. When you request AI
+generation, your audio and its transcript are sent to Groq for processing.
+
+## Built with
+
+- React and Vite for the web interface.
+- FastAPI and Python for the backend.
+- Groq Whisper for transcription and a Groq language model for study materials.
+- Docker Compose for running the web app.
