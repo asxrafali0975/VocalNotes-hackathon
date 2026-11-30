@@ -8,9 +8,9 @@ services:
       GROQ_API_KEY: ${GROQ_API_KEY:-}
       GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-120b}
       GROQ_TRANSCRIPTION_MODEL: ${GROQ_TRANSCRIPTION_MODEL:-whisper-large-v3-turbo}
-      VOCALNOTES_DATA_DIR: /data
+      VOCALNOTES_DATA_DIR: ${VOCALNOTES_DATA_DIR:-/data}
     volumes:
-      - vocalnotes_data:/data
+      - vocalnotes_data:${VOCALNOTES_DATA_DIR:-/data}
 
 volumes:
   vocalnotes_data:

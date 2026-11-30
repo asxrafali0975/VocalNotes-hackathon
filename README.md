@@ -80,6 +80,14 @@ GROQ_API_KEY=your-real-key
 Keep `.env` private. It is excluded from Git; never paste your key into GitHub
 or share it in screenshots.
 
+The other settings in `.env.example` are:
+
+- `PORT` sets the web app port. The default is `8000`.
+- `GROQ_MODEL` selects the language model used to create study material.
+- `GROQ_TRANSCRIPTION_MODEL` selects the audio transcription model.
+- `VOCALNOTES_DATA_DIR` is the Docker data path. Keep `/data` for the standard
+  setup so saved notes remain in the Docker volume.
+
 If you already keep your key in `backend\.env`, start Docker with:
 
 ```powershell
